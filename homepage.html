@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lost & Found - Homepage</title>
+  <link rel="stylesheet" href="./homepage.css" />
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <div class="logo">🔍 Lost & Found</div>
+      <ul class="nav-links">
+        <li><a href="homepage.html" class="active">Home</a></li>
+        <li><a href="browse.html">Browse Items</a></li>
+        <li><a href="#" id="dashboardLink">Dashboard</a></li>
+        <li><a href="loginregister.html">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1>Lost & Found Management System</h1>
+    <p>Helping you reunite with your lost items</p>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-buttons">
+    <a href="reportlost.html" class="action-card">
+      <div class="icon">📢</div>
+      <h3>Report Lost Item</h3>
+      <p>Lost something? Let others know</p>
+    </a>
+    <a href="reportfound.html" class="action-card">
+      <div class="icon">✅</div>
+      <h3>Report Found Item</h3>
+      <p>Found something? Help return it</p>
+    </a>
+    <a href="browse.html" class="action-card">
+      <div class="icon">🔎</div>
+      <h3>View All Listings</h3>
+      <p>Browse all lost & found items</p>
+    </a>
+    <a href="loginregister.html" class="action-card">
+      <div class="icon">👤</div>
+      <h3>Login / Register</h3>
+      <p>Access your account</p>
+    </a>
+  </div>
+
+  <!-- Recent Posts Section -->
+  <div class="recent-section">
+    <h2 class="section-title">Recent Posts</h2>
+    <div id="recent-items" class="items-grid">
+      <p>Loading recent posts…</p>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Lost & Found Management System. All rights reserved.</p>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // Load recent posts from homepage.php
+    document.getElementById('dashboardLink').addEventListener('click', async function(e){
+    e.preventDefault();
+    try {
+        const res = await fetch('check_role.php');
+        const data = await res.json();
+        if(data.redirect){
+            window.location.href = data.redirect;
+        }
+    } catch(err){
+        console.error(err);
+        alert('Unable to determine dashboard. Please login.');
+        window.location.href = 'loginregister.html';
+    }
+    });
+    async function loadRecent() {
+      try {
+        const res = await fetch('homepage.php'); // ensure this returns JSON from database
+        if (!res.ok) throw new Error('Network error');
+        const items = await res.json();
+
+        const container = document.getElementById('recent-items');
+        container.innerHTML = '';
+
+        if (!items || items.length === 0) {
+          container.innerHTML = '<p>No recent posts found.</p>';
+          return;
+        }
+
+        items.forEach(it => {
+          const card = document.createElement('div');
+          card.className = 'item-card';
+          card.innerHTML = `
+            <img src="${it.image || 'placeholder.png'}" alt="${it.item_name}" class="item-image">
+            <div class="item-info">
+              <span class="item-badge badge-${it.type || 'lost'}">${(it.type || '').toUpperCase()}</span>
+              <h3>${it.item_name}</h3>
+              <p>📍 ${it.location}</p>
+              <p>📅 ${it.date_reported}</p>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } catch (err) {
+        document.getElementById('recent-items').innerHTML = '<p>Error loading recent posts.</p>';
+        console.error(err);
+      }
+    }
+
+    // Load posts on page start
+    loadRecent();
+  </script>
+</body>
+</html>

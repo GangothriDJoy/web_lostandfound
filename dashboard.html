@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Lost & Found</title>
+    <link rel="stylesheet" href="./dashboard.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🔍 Lost & Found</div>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="browse.html">Browse Items</a></li>
+                <li><a href="dashboard.php">Dashboard</a></li>
+                <li><a href="#">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="welcome">
+            <h1>Welcome back, <?php echo htmlspecialchars($name); ?>! 👋</h1>
+            <p>Manage your lost and found reports from your dashboard</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">📢</div>
+                <div class="stat-number">5</div>
+                <div class="stat-label">Lost Items Reported</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-number">3</div>
+                <div class="stat-label">Found Items Reported</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎉</div>
+                <div class="stat-number">2</div>
+                <div class="stat-label">Items Returned</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔔</div>
+                <div class="stat-number">4</div>
+                <div class="stat-label">New Notifications</div>
+            </div>
+        </div>
+
+        <div class="action-section">
+            <a href="reportlost.html" class="action-btn btn-primary">
+                <span>➕</span> Report Lost Item
+            </a>
+            <a href="reportfound.html" class="action-btn btn-secondary">
+                <span>✅</span> Report Found Item
+            </a>
+        </div>
+
+        <div class="reports-section">
+            <div class="section-header">
+                <h2>My Reports</h2>
+                <button class="filter-btn">🔽 Filter</button>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item Name</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>iPhone 13 Pro</strong></td>
+                        <td>Electronics</td>
+                        <td><span class="status-badge status-lost">Lost</span></td>
+                        <td>Main Library</td>
+                        <td>Oct 8, 2025</td>
+                        <td>
+                            <div class="action-icons">
+                                <button class="icon-btn" title="View">👁️</button>
+                                <button class="icon-btn" title="Edit">✏️</button>
+                                <button class="icon-btn" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Student ID Card</strong></td>
+                        <td>ID Card</td>
+                        <td><span class="status-badge status-found">Found</span></td>
+                        <td>Cafeteria</td>
+                        <td>Oct 9, 2025</td>
+                        <td>
+                            <div class="action-icons">
+                                <button class="icon-btn" title="View">👁️</button>
+                                <button class="icon-btn" title="Edit">✏️</button>
+                                <button class="icon-btn" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Black Backpack</strong></td>
+                        <td>Accessories</td>
+                        <td><span class="status-badge status-returned">Returned</span></td>
+                        <td>Parking Lot B</td>
+                        <td>Oct 5, 2025</td>
+                        <td>
+                            <div class="action-icons">
+                                <button class="icon-btn" title="View">👁️</button>
+                                <button class="icon-btn" title="Edit">✏️</button>
+                                <button class="icon-btn" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Chemistry Textbook</strong></td>
+                        <td>Books</td>
+                        <td><span class="status-badge status-lost">Lost</span></td>
+                        <td>Science Building</td>
+                        <td>Oct 7, 2025</td>
+                        <td>
+                            <div class="action-icons">
+                                <button class="icon-btn" title="View">👁️</button>
+                                <button class="icon-btn" title="Edit">✏️</button>
+                                <button class="icon-btn" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>Silver Watch</strong></td>
+                        <td>Accessories</td>
+                        <td><span class="status-badge status-found">Found</span></td>
+                        <td>Gym</td>
+                        <td>Oct 6, 2025</td>
+                        <td>
+                            <div class="action-icons">
+                                <button class="icon-btn" title="View">👁️</button>
+                                <button class="icon-btn" title="Edit">✏️</button>
+                                <button class="icon-btn" title="Delete">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

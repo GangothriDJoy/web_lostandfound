@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Item Details - Lost & Found</title>
+    <link rel="stylesheet" href="./itemdetails.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🔍 Lost & Found</div>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="browse.html">Browse Items</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="loginregister.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <a href="fetch_items.php" class="back-button">
+            ← Back to Browse
+        </a>
+
+        <div class="details-grid">
+            <!-- Image Section -->
+            <div class="image-section">
+                <div class="main-image-container">
+                    <img src="https://www.digitaltrends.com/wp-content/uploads/2022/09/iPhone-14-Pro-Deep-Purple-Back.jpg?fit=3000%2C2000&p=1" alt="iPhone 13 Pro" class="main-image">
+                    <span class="status-badge badge-lost">LOST</span>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div class="info-section">
+                <h1 class="item-title">iPhone 13 Pro</h1>
+                <span class="item-category">📱 Electronics</span>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <div class="info-label">Location</div>
+                            <div class="info-value">Main Library, 2nd Floor</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">📅</div>
+                        <div class="info-content">
+                            <div class="info-label">Date Lost</div>
+                            <div class="info-value">October 8, 2025</div>
+                        </div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-icon">🕐</div>
+                        <div class="info-content">
+                            <div class="info-label">Posted On</div>
+                            <div class="info-value">October 8, 2025 at 3:45 PM</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="description-section">
+                    <h3>Description</h3>
+                    <p class="description-text">
+                        Black iPhone 13 Pro with 256GB storage. The phone has a small scratch on the bottom right corner of the screen. 
+                        It was in a dark blue leather case with initials "JD" embossed on the back. The phone contains important personal 
+                        data and family photos. Last seen on the second floor of the main library near the study area around 2 PM. 
+                        If found, please contact immediately. Reward offered for return.
+                    </p>
+                </div>
+
+                <div class="posted-by-section">
+                    <div class="user-info">
+                        <div class="user-avatar">JD</div>
+                        <div class="user-details">
+                            <h4>John Doe</h4>
+                            <p>Posted 3 days ago</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-section">
+                    <h3>Contact Information</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            📞 +91 9876543210
+                        </div>
+                        <div class="contact-item">
+                            ✉️ john.doe@example.com
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-message" onclick="alert('Message feature coming soon!')">
+                        💬 Send Message
+                    </button>
+                    <button class="btn btn-returned" onclick="markAsReturned()">
+                        ✅ Mark as Returned
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function markAsReturned() {
+            if (confirm('Are you sure you want to mark this item as returned?')) {
+                alert('Item marked as returned successfully!');
+                window.location.href = 'dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>

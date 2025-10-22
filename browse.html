@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items - Lost & Found</title>
+    <link rel="stylesheet" href="./browse.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🔍 Lost & Found</div>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="browse.html" class="active">Browse Items</a></li>
+                <li><a href="#" id="dashboardLink">Dashboard</a></li>
+                <li><a href="loginregister.html">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Sidebar Filters -->
+        <aside class="sidebar">
+            <h3>🔍 Filters</h3>
+
+            <div class="filter-section">
+                <h4>Status</h4>
+                <div class="filter-option">
+                    <input type="checkbox" id="lost" checked>
+                    <label for="lost">Lost Items</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="found" checked>
+                    <label for="found">Found Items</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4>Category</h4>
+                <div class="filter-option">
+                    <input type="checkbox" id="electronics">
+                    <label for="electronics">📱 Electronics</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="idcard">
+                    <label for="idcard">🪪 ID Cards</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="books">
+                    <label for="books">📚 Books</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="accessories">
+                    <label for="accessories">👜 Accessories</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="jewelry">
+                    <label for="jewelry">💍 Jewelry</label>
+                </div>
+                <div class="filter-option">
+                    <input type="checkbox" id="clothing">
+                    <label for="clothing">👕 Clothing</label>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <h4>Date Range</h4>
+                <input type="date" id="fromDate" class="date-input">
+                <input type="date" id="toDate" class="date-input">
+            </div>
+
+            <button class="clear-filters" id="clearFilters">Clear All Filters</button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="search-header">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Search by item name, location, or description...">
+                    <button class="search-btn" id="searchBtn">Search</button>
+                </div>
+                <div class="results-info">
+                    <span id="resultsCount">Showing 0 results</span>
+                    <select class="sort-dropdown" id="sortDropdown">
+                        <option value="most_recent">Most Recent</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="az">A-Z</option>
+                        <option value="za">Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="items-grid" id="itemsGrid">
+                <!-- Items dynamically populated here -->
+                <p>Loading items…</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        async function fetchItems() {
+            const search = document.getElementById('searchInput').value.trim();
+            const lostChecked = document.getElementById('lost').checked ? 'lost' : '';
+            const foundChecked = document.getElementById('found').checked ? 'found' : '';
+            const categories = [];
+            ['electronics','idcard','books','accessories','jewelry','clothing'].forEach(cat => {
+                if(document.getElementById(cat).checked) categories.push(cat);
+            });
+            const fromDate = document.getElementById('fromDate').value;
+            const toDate = document.getElementById('toDate').value;
+            const sort = document.getElementById('sortDropdown').value;
+
+            const params = new URLSearchParams();
+            if(search) params.append('search', search);
+            if(lostChecked || foundChecked) params.append('status', [lostChecked, foundChecked].filter(Boolean).join(','));
+            if(categories.length > 0) params.append('categories', categories.join(','));
+            if(fromDate) params.append('fromDate', fromDate);
+            if(toDate) params.append('toDate', toDate);
+            if(sort) params.append('sort', sort);
+
+            try {
+                const res = await fetch('fetch_items.php?' + params.toString());
+                if(!res.ok) throw new Error('Network error');
+                const data = await res.json();
+
+                const itemsGrid = document.getElementById('itemsGrid');
+                const resultsCount = document.getElementById('resultsCount');
+                itemsGrid.innerHTML = '';
+
+                if(!data.items || data.items.length === 0){
+                    itemsGrid.innerHTML = '<p>No items found.</p>';
+                    resultsCount.textContent = 'Showing 0 results';
+                    return;
+                }
+
+                resultsCount.textContent = `Showing ${data.total} results`;
+
+                data.items.forEach(item=>{
+                    const card = document.createElement('div');
+                    card.className = 'item-card';
+                    card.innerHTML = `
+                        <div class="item-image-container">
+                            <img src="${item.image || 'placeholder.png'}" alt="${item.item_name}" class="item-image">
+                            <span class="item-badge badge-${item.type}">${item.type.toUpperCase()}</span>
+                        </div>
+                        <div class="item-info">
+                            <h3>${item.item_name}</h3>
+                            <div class="item-meta">
+                                <div class="meta-item">${item.category}</div>
+                                <div class="meta-item">${item.location}</div>
+                                <div class="meta-item">📅 ${item.date_reported}</div>
+                            </div>
+                        </div>
+                    `;
+                    itemsGrid.appendChild(card);
+                });
+            } catch(err){
+                document.getElementById('itemsGrid').innerHTML = '<p>Error loading items.</p>';
+                console.error(err);
+            }
+        }
+
+        // Event listeners
+        document.querySelectorAll('.filter-option input').forEach(input => input.addEventListener('change', fetchItems));
+        document.getElementById('searchBtn').addEventListener('click', fetchItems);
+        document.getElementById('searchInput').addEventListener('keypress', e => { if(e.key==='Enter') fetchItems(); });
+        document.getElementById('fromDate').addEventListener('change', fetchItems);
+        document.getElementById('toDate').addEventListener('change', fetchItems);
+        document.getElementById('sortDropdown').addEventListener('change', fetchItems);
+
+        document.getElementById('clearFilters').addEventListener('click', () => {
+            document.querySelectorAll('.filter-option input').forEach(input => input.checked = false);
+            document.getElementById('fromDate').value = '';
+            document.getElementById('toDate').value = '';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('sortDropdown').value = 'most_recent';
+            fetchItems();
+        });
+
+        window.addEventListener('load', fetchItems);
+        document.getElementById('dashboardLink').addEventListener('click', async function(e){
+    e.preventDefault();
+    try {
+        const res = await fetch('check_role.php');
+        const data = await res.json();
+        if(data.redirect){
+            window.location.href = data.redirect;
+        }
+    } catch(err){
+        console.error(err);
+        alert('Unable to determine dashboard. Please login.');
+        window.location.href = 'loginregister.html';
+    }
+});
+    </script>
+</body>
+</html>

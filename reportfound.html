@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Found Item - Lost & Found</title>
+    <link rel="stylesheet" href="./reportfound.css">
+</head>
+<body>
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🔍 Lost & Found</div>
+            <ul class="nav-links">
+                <li><a href="homepage.html">Home</a></li>
+                <li><a href="browse.html">Browse Items</a></li>
+                <li><a href="dashboard.php">Dashboard</a></li>
+                <li><a href="logout.php">Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>✅ Report Found Item</h1>
+            <p>Help someone reunite with their lost item</p>
+        </div>
+
+        <div class="form-card">
+            <form id="foundItemForm" method="POST" action="report_found.php" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Item Name <span class="required">*</span></label>
+                    <input type="text" name="itemName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category <span class="required">*</span></label>
+                    <select name="category" required>
+                        <option value="">Select a category</option>
+                        <option value="electronics">📱 Electronics</option>
+                        <option value="id-card">🪪 ID Card</option>
+                        <option value="books">📚 Books</option>
+                        <option value="accessories">👜 Accessories</option>
+                        <option value="jewelry">💍 Jewelry</option>
+                        <option value="clothing">👕 Clothing</option>
+                        <option value="keys">🔑 Keys</option>
+                        <option value="other">📦 Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Description <span class="required">*</span></label>
+                    <textarea name="description" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Location Found <span class="required">*</span></label>
+                    <input type="text" name="locationFound" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Date Found <span class="required">*</span></label>
+                    <input type="date" name="dateFound" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Storage Location <span class="required">*</span></label>
+                    <input type="text" name="storageLocation" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Image</label>
+                    <input type="file" name="imageUpload" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Phone <span class="required">*</span></label>
+                    <input type="tel" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Contact Email <span class="required">*</span></label>
+                    <input type="email" name="email" required>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-submit">Submit Report</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
